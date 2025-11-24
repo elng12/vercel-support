@@ -1,0 +1,836 @@
+{
+  "version": 3,
+  "routes": [
+    {
+      "src": "/_next/__private/trace",
+      "dest": "/404",
+      "status": 404,
+      "continue": true
+    },
+    {
+      "src": "/_next/data/(.*)",
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "append",
+          "target": {
+            "key": "x-nextjs-data"
+          },
+          "args": "1"
+        }
+      ],
+      "continue": true
+    },
+    {
+      "src": "^(?:/((?!api).*))(?:/)?$",
+      "headers": {
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Cross-Origin-Resource-Policy": "same-origin",
+        "X-DNS-Prefetch-Control": "on",
+        "X-XSS-Protection": "1; mode=block",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/_next/static(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "CDN-Cache-Control": "max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/fonts(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "CDN-Cache-Control": "max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "^(?:/(favicon\\.ico|favicon\\.png|apple-touch-icon\\.png))(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "CDN-Cache-Control": "max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/sitemap\\.xml(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=3600",
+        "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=3600"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/sitemap-combined\\.xml(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=3600",
+        "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=3600"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/sitemaps(?:/([^/]+?))\\.xml(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=3600",
+        "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=3600"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/robots\\.txt(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=3600",
+        "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=3600"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/feed\\.xml(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=3600",
+        "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=3600"
+      },
+      "continue": true
+    },
+    {
+      "src": "^(?:/([^/]+?))/feed\\.xml(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=3600",
+        "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=3600"
+      },
+      "continue": true
+    },
+    {
+      "src": "^(?:/([^/]+?))/puzzles(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=1800, stale-while-revalidate=1800",
+        "CDN-Cache-Control": "max-age=1800, stale-while-revalidate=1800"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/admin/publisher\\.html(?:/)?$",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/pinpoint(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+        "CDN-Cache-Control": "max-age=60, stale-while-revalidate=300"
+      },
+      "continue": true
+    },
+    {
+      "src": "^(?:/([^/]+?))/pinpoint-answer-(pinpoint-answer-\\d+)(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=14400, stale-while-revalidate=86400",
+        "CDN-Cache-Control": "max-age=14400, stale-while-revalidate=86400"
+      },
+      "continue": true
+    },
+    {
+      "src": "^(?:/([^/]+?))/puzzles(?:/(pinpoint-answer-\\d+))(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=14400, stale-while-revalidate=86400",
+        "CDN-Cache-Control": "max-age=14400, stale-while-revalidate=86400"
+      },
+      "continue": true
+    },
+    {
+      "src": "^(?:/([^/]+?))(?:/)?$",
+      "headers": {
+        "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
+        "CDN-Cache-Control": "max-age=300, stale-while-revalidate=600"
+      },
+      "continue": true
+    },
+    {
+      "src": "/404/?",
+      "status": 404,
+      "continue": true,
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-prerender-revalidate"
+        }
+      ]
+    },
+    {
+      "src": "/500",
+      "status": 500,
+      "continue": true
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(.*).json",
+      "dest": "/$1",
+      "override": true,
+      "continue": true,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ]
+    },
+    {
+      "src": "^/index(?:/)?",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/",
+      "override": true,
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "next-action",
+          "value": "405b3dd7940f7b21781c15c6062c7a9f84f3eb5f73"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "append",
+          "target": {
+            "key": "x-server-action-name"
+          },
+          "args": "app/[locale]/feedback/page.tsx#anonymous_fn"
+        }
+      ]
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/1763911969726-k6mlby/index.json",
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/((?!_next/)(?:.*[^/]|.*))/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/1763911969726-k6mlby/$1.json",
+      "continue": true,
+      "override": true
+    },
+    {
+      "continue": true,
+      "src": "^/.*$",
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-prerender-revalidate",
+          "value": "d1513df83a2cdf0eb1da6aebee0722b1"
+        }
+      ],
+      "middlewarePath": "middleware",
+      "middlewareRawSrc": [
+        "/:path*"
+      ],
+      "override": true
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(.*).json",
+      "dest": "/$1",
+      "override": true,
+      "continue": true,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ]
+    },
+    {
+      "src": "^/index(?:/)?",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/",
+      "override": true,
+      "continue": true
+    },
+    {
+      "src": "^/sitemaps(?:/([^/]+?))\\.xml(?:/)?$",
+      "dest": "/sitemaps/$1",
+      "continue": true,
+      "override": true,
+      "headers": {
+        "x-nextjs-rewritten-path": "/sitemaps/$1"
+      }
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/1763911969726-k6mlby/index.json",
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/((?!_next/)(?:.*[^/]|.*))/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/1763911969726-k6mlby/$1.json",
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/?",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/index.rsc",
+      "headers": {
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/((?!.+\\.rsc).+?)(?:/)?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "rsc",
+          "value": "1"
+        }
+      ],
+      "dest": "/$1.rsc",
+      "headers": {
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(.*).json",
+      "dest": "/$1",
+      "continue": true,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ]
+    },
+    {
+      "src": "^/index(?:/)?",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/",
+      "continue": true
+    },
+    {
+      "src": "/index(\\.action|\\.rsc)",
+      "dest": "/",
+      "continue": true
+    },
+    {
+      "src": "/\\.prefetch\\.rsc$",
+      "dest": "/__index.prefetch.rsc",
+      "check": true
+    },
+    {
+      "src": "/(.+)/\\.prefetch\\.rsc$",
+      "dest": "/$1.prefetch.rsc",
+      "check": true
+    },
+    {
+      "src": "/\\.rsc$",
+      "dest": "/index.rsc",
+      "check": true
+    },
+    {
+      "src": "/(.+)/\\.rsc$",
+      "dest": "/$1.rsc",
+      "check": true
+    },
+    {
+      "handle": "resource"
+    },
+    {
+      "src": "/.*",
+      "status": 404
+    },
+    {
+      "handle": "miss"
+    },
+    {
+      "src": "/_next/static/.+",
+      "status": 404,
+      "check": true,
+      "dest": "/_next/static/not-found.txt",
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "handle": "rewrite"
+    },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/1763911969726-k6mlby/index.json",
+      "continue": true
+    },
+    {
+      "src": "^/((?!_next/)(?:.*[^/]|.*))/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-nextjs-data"
+        }
+      ],
+      "dest": "/_next/data/1763911969726-k6mlby/$1.json",
+      "continue": true
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/api/debug/puzzle/(?<nxtPpuzzleNumber>[^/]+?)(?:/)?.json$",
+      "dest": "/api/debug/puzzle/[puzzleNumber]?nxtPpuzzleNumber=$nxtPpuzzleNumber"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/clues/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "dest": "/clues/[slug]?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/pinpoint/(?<nxtPdate>[^/]+?)(?:/)?.json$",
+      "dest": "/pinpoint/[date]?nxtPdate=$nxtPdate"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/puzzles/(?<nxtPpuzzleNumber>[^/]+?)(?:/)?.json$",
+      "dest": "/puzzles/[puzzleNumber]?nxtPpuzzleNumber=$nxtPpuzzleNumber"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/sitemaps/(?<nxtPsegment>[^/]+?)(?:/)?.json$",
+      "dest": "/sitemaps/[segment]?nxtPsegment=$nxtPsegment"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/disclaimer(?:/)?.json$",
+      "dest": "/[locale]/disclaimer?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/feed\\.xml(?:/)?.json$",
+      "dest": "/[locale]/feed.xml?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/feedback(?:/)?.json$",
+      "dest": "/[locale]/feedback?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/pinpoint/today(?:/)?.json$",
+      "dest": "/[locale]/pinpoint/today?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/pinpoint/(?<nxtPdate>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]/pinpoint/[date]?nxtPlocale=$nxtPlocale&nxtPdate=$nxtPdate"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/privacy(?:/)?.json$",
+      "dest": "/[locale]/privacy?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/puzzles(?:/)?.json$",
+      "dest": "/[locale]/puzzles?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/puzzles/connector/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]/puzzles/connector/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/puzzles/connectors/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]/puzzles/connectors/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/puzzles/difficulty/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]/puzzles/difficulty/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/puzzles/theme/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]/puzzles/theme/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/puzzles/themes/(?<nxtPslug>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]/puzzles/themes/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/puzzles/(?<nxtPpuzzleSlug>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]/puzzles/[puzzleSlug]?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/terms(?:/)?.json$",
+      "dest": "/[locale]/terms?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/(?<nxtPpuzzleSlug>[^/]+?)(?:/)?.json$",
+      "dest": "/[locale]/[puzzleSlug]?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(?<nxtPlocale>[^/]+?)/(?<nxtPpuzzleSlug>[^/]+?)/opengraph\\-image(?:/)?.json$",
+      "dest": "/[locale]/[puzzleSlug]/opengraph-image?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/api/debug/puzzle/(?<nxtPpuzzleNumber>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/api/debug/puzzle/[puzzleNumber].rsc?nxtPpuzzleNumber=$nxtPpuzzleNumber"
+    },
+    {
+      "src": "^/api/debug/puzzle/(?<nxtPpuzzleNumber>[^/]+?)(?:/)?$",
+      "dest": "/api/debug/puzzle/[puzzleNumber]?nxtPpuzzleNumber=$nxtPpuzzleNumber"
+    },
+    {
+      "src": "^/clues/(?<nxtPslug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/clues/[slug].rsc?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/clues/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/clues/[slug]?nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/pinpoint/(?<nxtPdate>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/pinpoint/[date].rsc?nxtPdate=$nxtPdate"
+    },
+    {
+      "src": "^/pinpoint/(?<nxtPdate>[^/]+?)(?:/)?$",
+      "dest": "/pinpoint/[date]?nxtPdate=$nxtPdate"
+    },
+    {
+      "src": "^/puzzles/(?<nxtPpuzzleNumber>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/puzzles/[puzzleNumber].rsc?nxtPpuzzleNumber=$nxtPpuzzleNumber"
+    },
+    {
+      "src": "^/puzzles/(?<nxtPpuzzleNumber>[^/]+?)(?:/)?$",
+      "dest": "/puzzles/[puzzleNumber]?nxtPpuzzleNumber=$nxtPpuzzleNumber"
+    },
+    {
+      "src": "^/sitemaps/(?<nxtPsegment>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/sitemaps/[segment].rsc?nxtPsegment=$nxtPsegment"
+    },
+    {
+      "src": "^/sitemaps/(?<nxtPsegment>[^/]+?)(?:/)?$",
+      "dest": "/sitemaps/[segment]?nxtPsegment=$nxtPsegment"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale].rsc?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)(?:/)?$",
+      "dest": "/[locale]?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/disclaimer(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/disclaimer.rsc?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/disclaimer(?:/)?$",
+      "dest": "/[locale]/disclaimer?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/feed\\.xml(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/feed.xml.rsc?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/feed\\.xml(?:/)?$",
+      "dest": "/[locale]/feed.xml?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/feedback(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/feedback.rsc?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/feedback(?:/)?$",
+      "dest": "/[locale]/feedback?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/pinpoint/today(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/pinpoint/today.rsc?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/pinpoint/today(?:/)?$",
+      "dest": "/[locale]/pinpoint/today?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/pinpoint/(?<nxtPdate>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/pinpoint/[date].rsc?nxtPlocale=$nxtPlocale&nxtPdate=$nxtPdate"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/pinpoint/(?<nxtPdate>[^/]+?)(?:/)?$",
+      "dest": "/[locale]/pinpoint/[date]?nxtPlocale=$nxtPlocale&nxtPdate=$nxtPdate"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/privacy(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/privacy.rsc?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/privacy(?:/)?$",
+      "dest": "/[locale]/privacy?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/puzzles.rsc?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles(?:/)?$",
+      "dest": "/[locale]/puzzles?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/connector/(?<nxtPslug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/puzzles/connector/[slug].rsc?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/connector/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/[locale]/puzzles/connector/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/connectors/(?<nxtPslug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/puzzles/connectors/[slug].rsc?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/connectors/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/[locale]/puzzles/connectors/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/difficulty/(?<nxtPslug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/puzzles/difficulty/[slug].rsc?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/difficulty/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/[locale]/puzzles/difficulty/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/theme/(?<nxtPslug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/puzzles/theme/[slug].rsc?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/theme/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/[locale]/puzzles/theme/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/themes/(?<nxtPslug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/puzzles/themes/[slug].rsc?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/themes/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "dest": "/[locale]/puzzles/themes/[slug]?nxtPlocale=$nxtPlocale&nxtPslug=$nxtPslug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/(?<nxtPpuzzleSlug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/puzzles/[puzzleSlug].rsc?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/puzzles/(?<nxtPpuzzleSlug>[^/]+?)(?:/)?$",
+      "dest": "/[locale]/puzzles/[puzzleSlug]?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/terms(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/terms.rsc?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/terms(?:/)?$",
+      "dest": "/[locale]/terms?nxtPlocale=$nxtPlocale"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/(?<nxtPpuzzleSlug>[^/]+?)(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/[puzzleSlug].rsc?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/(?<nxtPpuzzleSlug>[^/]+?)(?:/)?$",
+      "dest": "/[locale]/[puzzleSlug]?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/(?<nxtPpuzzleSlug>[^/]+?)/opengraph\\-image(?:\\.rsc)(?:/)?$",
+      "dest": "/[locale]/[puzzleSlug]/opengraph-image.rsc?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/(?<nxtPlocale>[^/]+?)/(?<nxtPpuzzleSlug>[^/]+?)/opengraph\\-image(?:/)?$",
+      "dest": "/[locale]/[puzzleSlug]/opengraph-image?nxtPlocale=$nxtPlocale&nxtPpuzzleSlug=$nxtPpuzzleSlug"
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(.*).json",
+      "headers": {
+        "x-nextjs-matched-path": "/$1"
+      },
+      "continue": true,
+      "override": true
+    },
+    {
+      "src": "^/_next/data/1763911969726\\-k6mlby/(.*).json",
+      "dest": "__next_data_catchall"
+    },
+    {
+      "handle": "hit"
+    },
+    {
+      "src": "/_next/static/(?:[^/]+/pages|pages|chunks|runtime|css|image|media|1763911969726\\-k6mlby)/.+",
+      "headers": {
+        "cache-control": "public,max-age=31536000,immutable"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "src": "/index(?:/)?",
+      "headers": {
+        "x-matched-path": "/"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "src": "/((?!index$).*?)(?:/)?",
+      "headers": {
+        "x-matched-path": "/$1"
+      },
+      "continue": true,
+      "important": true
+    },
+    {
+      "handle": "error"
+    },
+    {
+      "src": "/.*",
+      "dest": "/_not-found",
+      "status": 404
+    },
+    {
+      "src": "/.*",
+      "dest": "/500",
+      "status": 500
+    }
+  ],
+  "images": {
+    "domains": [],
+    "sizes": [
+      640,
+      750,
+      828,
+      1080,
+      1200,
+      1920,
+      16,
+      32,
+      48,
+      64,
+      96,
+      128,
+      256,
+      384
+    ],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "^(?:^(?:twelve\\.tools)$)$",
+        "pathname": "^(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$))(?:(?:(?!(?:^|\\/)\\.{1,2}(?:\\/|$)).)*?)\\/?)$"
+      }
+    ],
+    "minimumCacheTTL": 31536000,
+    "formats": [
+      "image/avif",
+      "image/webp"
+    ],
+    "dangerouslyAllowSVG": true,
+    "contentSecurityPolicy": "default-src 'self'; script-src 'none'; sandbox;",
+    "contentDispositionType": "attachment"
+  },
+  "overrides": {
+    "500.html": {
+      "path": "500",
+      "contentType": "text/html; charset=utf-8"
+    },
+    "api/webhook/wp-revalidate.rsc.json": {
+      "path": "api/webhook/wp-revalidate.rsc",
+      "contentType": "application/json"
+    },
+    "_app.rsc.json": {
+      "path": "_app.rsc",
+      "contentType": "application/json"
+    },
+    "_error.rsc.json": {
+      "path": "_error.rsc",
+      "contentType": "application/json"
+    },
+    "_document.rsc.json": {
+      "path": "_document.rsc",
+      "contentType": "application/json"
+    },
+    "__next_data_catchall.json": {
+      "path": "__next_data_catchall",
+      "contentType": "application/json"
+    },
+    "_next/static/not-found.txt": {
+      "contentType": "text/plain"
+    }
+  },
+  "framework": {
+    "version": "15.5.6"
+  },
+  "crons": [
+    {
+      "path": "/api/admin/daily-refresh",
+      "schedule": "5 8 * * *"
+    }
+  ]
+}
